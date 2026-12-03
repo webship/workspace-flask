@@ -1,0 +1,101 @@
+{
+  "name": "@webship.co/workspace-flask",
+  "version": "1.0.0",
+  "description": "Flask for Webship Workspace: the builder (`cmd-flask-project.sh`) in every sites folder, which makes a Flask app (the official tutorial app, Flaskr, at Flask 3.1.3 or 2.3.3, or an app from its repository) and serves it with gunicorn in Python 3.13's official image pinned by digest, its packages in a venv of the app's folder (DDEV by default, or Docker Compose, Podman or Kubernetes with --runtime). Its accounts registered through its own form, its SQLite database backed up and restored through the core's database hook (SQLite's own backup, checked), the Flask step pack wired into the testing setup of such an app, and its AI items in their folders: two agents, a skill, a command and two prompts for building and testing Flask apps.",
+  "main": "dist/src/index.js",
+  "types": "dist/src/index.d.ts",
+  "license": "ISC",
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webship/workspace-flask.git"
+  },
+  "files": [
+    "dist/src",
+    "ai",
+    "commands",
+    "features",
+    "scripts",
+    "testing",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "lint": "tsc -p tsconfig.json --noEmit"
+  },
+  "workspacePlugin": {
+    "name": "flask",
+    "label": "Flask",
+    "needs": [
+      [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "ai-agents",
+      "ai-skills",
+      "ai-commands",
+      "ai-prompts"
+    ],
+    "commands": {
+      "types": [
+        "sites"
+      ],
+      "workspaces": [
+        "dev",
+        "test",
+        "sandboxes",
+        "demos"
+      ],
+      "files": [
+        "commands/cmd-flask-project.sh"
+      ]
+    },
+    "scripts": {
+      "functions": [
+        "scripts/functions/fun-flask.sh"
+      ],
+      "args": [
+        "scripts/args/arg-flask.sh"
+      ],
+      "machine": [
+        "scripts/docker-compose.flask.yaml",
+        "testing/site.feature"
+      ]
+    },
+    "ai": {
+      "agents": [
+        "ai/agents/flask-builder.md",
+        "ai/agents/flask-tester.md"
+      ],
+      "skills": [
+        "ai/skills/flask-scenarios"
+      ],
+      "commands": [
+        "ai/commands/flask-test.md"
+      ],
+      "prompts": [
+        "ai/prompts/flask-build-and-test.md",
+        "ai/prompts/flask-scenarios-for-a-project.md"
+      ]
+    },
+    "features": [
+      "features/flask.feature",
+      "features/flask-runtimes.feature"
+    ],
+    "featuresSite": "cmd-flask-project.sh ci-flask --install --add-users --runtime docker"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@webship.co/workspace-plugin-api": "^1.0.13",
+    "typescript": "^5.9.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
