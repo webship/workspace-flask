@@ -1,0 +1,30 @@
+# A Flask app of this project: Python 3.13's official image (pinned by digest in .env), the project mounted, the app's
+# packages in a venv of the app's folder (app/.venv, made at the first start from ../.webship-flask/requirements.txt),
+# the builder's prestart, then gunicorn as the main process under an init, so a stop reaches it. It runs as the
+# project's own user, so what it writes in the project (the venv, the app's database) is the project's. Written by the
+# Flask builder of the workspace (the plugin's docker-compose.flask.yaml); build again rather than editing by hand.
+services:
+  # The project's own web container steps aside from the project's address, which the router sends to the app.
+  web:
+    environment:
+      - HTTP_EXPOSE=8093:80,8025:8025
+      - HTTPS_EXPOSE=8457:80,8026:8025
+  flask:
+    image: "${FLASK_PYTHON_IMAGE}"
+    container_name: ddev-${DDEV_SITENAME}-flask
+    labels:
+      com.ddev.site-name: ${DDEV_SITENAME}
+      com.ddev.approot: ${DDEV_APPROOT}
+    restart: "no"
+    init: true
+    user: "${DDEV_UID}:${DDEV_GID}"
+    expose:
+      - "8000"
+    volumes:
+      - ${DDEV_APPROOT}:/var/www/html
+    working_dir: /var/www/html/app
+    command: ["sh", "-c", "export HOME=/tmp && { [ -x .venv/bin/gunicorn ] || { python -m venv .venv && .venv/bin/pip install -q --disable-pip-version-check -r ../.webship-flask/requirements.txt ; } ; } && sh ../.webship-flask/prestart.sh && exec .venv/bin/gunicorn --bind 0.0.0.0:8000 --workers 2 --access-logfile - \"$$(cat ../.webship-flask/wsgi)\""]
+    environment:
+      VIRTUAL_HOST: ${DDEV_HOSTNAME}
+      HTTP_EXPOSE: "80:8000"
+      HTTPS_EXPOSE: "443:8000"
