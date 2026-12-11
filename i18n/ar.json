@@ -1,0 +1,7 @@
+{
+  "--install --add-users` from a sites folder (dev, test, sandboxes, demos), at https://": "--install --add-users` من مجلد مواقع (dev وtest وsandboxes وdemos)، على https://",
+  "` sets up webship-js with the step pack @webship-js/flask-steps on such an app: its steps": "` يُعدّ webship-js مع حزمة الخطوات @webship-js/flask-steps على تطبيق كهذا: خطواتها",
+  "cluster instead. `bash cmd-tools-testing.sh": "بدلًا من ذلك. `bash cmd-tools-testing.sh",
+  "with `bash cmd-flask-project.sh": "باستخدام `bash cmd-flask-project.sh",
+  "Flask": "Flask"
+}
