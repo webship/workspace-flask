@@ -2,6 +2,10 @@
 
 # @webship.co/workspace-flask
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship.co/workspace-flask) · [GitHub](https://github.com/webship/workspace-flask) · [Issues](https://github.com/webship/workspace-flask/issues) · [Releases](https://github.com/webship/workspace-flask/releases) · [Docs](https://webship.co/docs/webship-workspace/1.0.x/plugins/flask) · [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x)
+<!-- links:end -->
+
 Flask for the [Webship Workspace](https://github.com/webship/workspace) dashboard: a builder that makes a Flask app
 (the official tutorial app, Flaskr, at a line of Flask, or an app from its repository) and serves it with gunicorn in
 a container of its own; the [Flask step pack](https://github.com/webship/flask-steps) wired into the testing setup of
@@ -29,7 +33,7 @@ The workspace is container-based (DDEV by default): an app is a row like any oth
 1.0.42 or newer, the core with the database hook (webship/workspace#937), and says so on an older one before it makes
 anything.
 
-## Use it
+## Install
 
 ```bash
 cd ~/workspace
@@ -38,6 +42,8 @@ bash core/scripts/plugins.sh --activate flask --with-needs    # plugins.flask in
 bash core/scripts/plugins.sh --install flask                  # the builder, functions, args, AI items
 bash core/scripts/plugins.sh --configure flask                # nothing to configure: it has no settings file
 ```
+
+Or the same steps with the core's command line, from the workspace: `webship-workspace plugin require flask --with-needs`, then `plugin activate`, `plugin install` (and `plugin configure`) with the same name.
 
 The same four steps are buttons on the dashboard's **Settings → Plugins** page.
 
@@ -71,6 +77,17 @@ already needs. Making the tutorial app downloads it from GitHub with curl; an ap
 | `ai/` | The agents, the skill, the command and the prompts |
 | `src/index.ts` | `register(api)`: what the assistant is told about Flask here |
 | `features/flask.feature`, `features/flask-runtimes.feature` | Scenarios for the dashboard's own browser suite |
+
+## Users and roles
+
+The accounts the plugin makes on a site, the ones a scenario signs in as, each with a real role of Flask (the build makes them with its own tools).
+
+| User | Role in Flask | What they can do |
+| --- | --- | --- |
+| `tester` | user | Registers and signs in |
+| `other` | user | Second account |
+
+Roles as Flask documents them: https://flask.palletsprojects.com/en/stable/tutorial/
 
 ## The commands
 
